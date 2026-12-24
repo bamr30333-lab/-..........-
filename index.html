@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>من تيتو إلى سلمي ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #140812;
+      --bg-mid: #280c24;
+      --accent: #ff3e78;
+      --accent-soft: #ff85a2;
+      --gold: #f5c96e;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 133, 162, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #3b1031 0%, var(--bg-dark) 70%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Floating hearts background */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.4; }
+      100% { transform: translateY(-110vh) scale(1.25) rotate(25deg); opacity: 0; }
+    }
+
+    /* Password Screen */
+    #password-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, #2d0d27 0%, #10050e 100%);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #password-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lock-icon {
+      font-size: 52px;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .lock-title {
+      font-family: 'Amiri', serif;
+      font-size: 32px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .lock-sub {
+      font-size: 14px;
+      color: #f3c6d6;
+      margin-bottom: 24px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 133, 162, 0.45);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 18px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pass-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 62, 120, 0.25);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff3e78, #d91b5c);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 62, 120, 0.35);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .error-msg {
+      color: #ff9bb3;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* Envelope Cover Screen */
+    #cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, #381031 0%, #11050f 100%);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #cover-screen.show {
+      display: flex;
+    }
+
+    #cover-screen.opened {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 310px;
+      height: 210px;
+      cursor: pointer;
+      margin-bottom: 26px;
+      filter: drop-shadow(0 20px 35px rgba(0,0,0,0.6));
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #59143a, #3a0b26);
+      border-radius: 16px;
+      border: 2px solid rgba(245, 201, 110, 0.55);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 105px;
+      background: linear-gradient(180deg, #7a1c4f, #4c0f30);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top: 2px solid var(--gold);
+      transform-origin: top center;
+      transition: transform 0.7s ease;
+      z-index: 2;
+    }
+
+    .envelope-wrapper.opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff4b84, #a80d40);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      z-index: 3;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      animation: pulse 1.8s infinite;
+    }
+
+    .cover-label {
+      margin-top: 46px;
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      color: var(--gold);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .cover-hint {
+      font-size: 15px;
+      color: #ffd0e0;
+      animation: pulse 2s infinite;
+    }
+
+    /* Main Content */
+    #main-content {
+      display: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      padding: 28px 18px 60px;
+      animation: fadeInUp 0.9s ease forwards;
+    }
+
+    #main-content.show {
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(245, 201, 110, 0.14);
+      border: 1px solid rgba(245, 201, 110, 0.45);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: 38px;
+      color: var(--gold);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: #ffbdd3;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    /* Photo frame */
+    .photo-frame {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--gold), var(--accent), var(--gold));
+      box-shadow: 0 12px 32px rgba(255, 62, 120, 0.35);
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #240c20;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #f4b6c9;
+      font-size: 14px;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-inner img.loaded {
+      display: block;
+    }
+
+    .upload-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: rgba(255, 62, 120, 0.22);
+      border: 1px solid var(--accent-soft);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .upload-btn:hover {
+      background: rgba(255, 62, 120, 0.4);
+    }
+
+    #photo-input {
+      display: none;
+    }
+
+    /* Love Messages */
+    .messages-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .love-card {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 133, 162, 0.22);
+      border-radius: 22px;
+      padding: 22px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .love-card::before {
+      content: "❝";
+      position: absolute;
+      top: 6px;
+      right: 16px;
+      font-size: 40px;
+      color: rgba(245, 201, 110, 0.22);
+      font-family: serif;
+    }
+
+    .love-text {
+      font-size: 17px;
+      line-height: 1.95;
+      color: #ffeef4;
+      outline: none;
+    }
+
+    .love-signature {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Lock & Download Controls */
+    #edit-controls {
+      background: rgba(20, 8, 18, 0.85);
+      border: 1px dashed rgba(245, 201, 110, 0.6);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .controls-note {
+      font-size: 13px;
+      color: #f3d298;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .btn-lock {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f5c96e, #d49b2a);
+      color: #1c0b18;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(245, 201, 110, 0.28);
+    }
+
+    .btn-lock:active {
+      transform: scale(0.98);
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 14px;
+      color: rgba(255, 210, 225, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="hearts-bg"></div>
+
+  <!-- Password Lock Screen -->
+  <div id="password-screen">
+    <div class="lock-card">
+      <div class="lock-icon">🔐❤️</div>
+      <h1 class="lock-title">رسالة خاصة لـ سلمي</h1>
+      <p class="lock-sub">اكتبي الباسورد عشان تفتحي المفاجأة</p>
+      <input type="text" id="pass-input" class="pass-input" placeholder="اكتبي الباسورد هنا..." autocomplete="off" />
+      <button class="btn-primary" id="unlock-btn">دخول ✨</button>
+      <div class="error-msg" id="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- Envelope Cover Screen -->
+  <div id="cover-screen">
+    <div class="envelope-wrapper" id="envelope">
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">❤️</div>
+      <div class="envelope-body">
+        <div class="cover-label">من تيتو لـ سلمي</div>
+      </div>
+    </div>
+    <p class="cover-hint">اضغطي على الغلاف عشان يفتح 💌</p>
+  </div>
+
+  <!-- Main Romantic Page -->
+  <main id="main-content">
+    <div class="hero-card">
+      <span class="header-badge">من تيتو إلى سلمي 💍</span>
+      <h1 class="hero-title" id="editable-title">أجمل سلمي في الدنيا</h1>
+      <p class="hero-subtitle">الموقع ده مخصوص عشانك إنتي وبس ❤️</p>
+
+      <div class="photo-frame">
+        <div class="photo-inner">
+          <img id="user-photo" alt="صورة تيتو وسلمي" />
+          <span id="photo-placeholder">📷<br>صورة الذكرى</span>
+        </div>
+      </div>
+
+      <label class="upload-btn edit-only" for="photo-input">
+        📸 اختار صورتك من هنا
+      </label>
+      <input type="file" id="photo-input" accept="image/*" />
+    </div>
+
+    <section class="messages-section">
+      <div class="love-card">
+        <p class="love-text">
+          يا سلمي، وجودك في حياتي هو أجمل حاجة حصلتلي. من يوم ما عرفتك والدنيا كلها بقى ليها طعم تاني، ضحكتك لوحدها كفيلة تنسيني أي تعب أو زعل في اليوم. إنتي مش بس حبيبتي، إنتي أماني وفرحتي وكل دنيتي.
+        </p>
+        <div class="love-signature">— من تيتو ❤️</div>
+      </div>
+
+      <div class="love-card">
+        <p class="love-text">
+          لو سألوني إيه أكتر نعمة بتشكر ربنا عليها، هقول اسمك على طول من غير ما أفكر. يا رب دايماً سوا، والسنين الجاية كلها تبقى مليانة حب وضحك وذكريات حلوة تجمعنا، وما يحرمناش من بعض أبداً.
+        </p>
+        <div class="love-signature">— بحبك يا سلمي ✨</div>
+      </div>
+
+      <div class="love-card">
+        <p class="love-text">
+          كل تفصيلة فيكي بحبها؛ كلامك، طيبتك، قلبك الأبيض، وحتى عصبيتك الهادية. وعد من تيتو ليكي إنك هتفضلي دايماً الأولوية رقم واحد في حياتي، وإن عيني عمرها ما تشوف غيرك أبداً.
+        </p>
+        <div class="love-signature">— تيتو & سلمي للأبد ♾️</div>
+      </div>
+
+      <div class="love-card">
+        <p class="love-text">
+          أنتي الحلم اللي اتحقق، والصدفة اللي غيرت حياتي للأحسن. خليكي دايماً متأكدة إن في قلب واحد بيحبك بكل ما فيه، ومستعد يعمل أي حاجة عشان يشوف ابتسامتك الحلوة دايماً منورة.
+        </p>
+        <div class="love-signature">— مع كل الحب 🌹</div>
+      </div>
+    </section>
+
+    <div id="edit-controls" class="edit-only">
+      <p class="controls-note">
+        تقدر تعدل صورتك أو تضغط على أي نص عشان تعدله. ولما تخلص خالص دوس الزر اللي تحت عشان يقفل التعديل وينزل ملف الموقع النهائي جاهز للنشر!
+      </p>
+      <button class="btn-lock" id="lock-download-btn">
+        🔒 قفل التعديل وتحميل الموقع
+      </button>
+    </div>
+
+    <div class="footer-text">صُنع بكل حب من تيتو لـ سلمي ❤️</div>
+  </main>
+
+  <script>
+    // Locked state flag (set to true when exported)
+    const IS_LOCKED = false;
+
+    // Romantic Background Music (Web Audio API gentle music box melody - works offline & autoplay on click without buttons)
+    let audioCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
+
+    function startRomanticMusic() {
+      if (isMusicPlaying) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isMusicPlaying = true;
+
+        // Soft romantic melody frequencies (Hz)
+        const melody = [
+          261.63, 329.63, 392.00, 523.25,
+          392.00, 329.63, 293.66, 349.23,
+          440.00, 523.25, 440.00, 349.23,
+          261.63, 329.63, 392.00, 493.88,
+          392.00, 329.63, 261.63
+        ];
+        let step = 0;
+
+        function playNote(freq, time, duration) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, time);
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.exponentialRampToValueAtTime(0.09, time + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(time);
+          osc.stop(time + duration);
+        }
+
+        function loopMelody() {
+          const now = audioCtx.currentTime;
+          const note = melody[step % melody.length];
+          playNote(note, now, 1.4);
+          // soft harmony
+          playNote(note / 2, now, 1.8);
+          step++;
+        }
+
+        loopMelody();
+        musicInterval = setInterval(loopMelody, 850);
+      } catch (e) {}
+    }
+
+    // Create floating hearts
+    const heartsBg = document.getElementById('hearts-bg');
+    for (let i = 0; i < 20; i++) {
+      const h = document.createElement('span');
+      h.className = 'floating-heart';
+      h.textContent = i % 2 === 0 ? '❤️' : '💖';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (14 + Math.random() * 18) + 'px';
+      h.style.animationDuration = (7 + Math.random() * 9) + 's';
+      h.style.animationDelay = (Math.random() * 6) + 's';
+      heartsBg.appendChild(h);
+    }
+
+    // Password check (supports سلمي and سلمى)
+    const passInput = document.getElementById('pass-input');
+    const unlockBtn = document.getElementById('unlock-btn');
+    const errorMsg = document.getElementById('error-msg');
+    const passwordScreen = document.getElementById('password-screen');
+    const coverScreen = document.getElementById('cover-screen');
+    const envelope = document.getElementById('envelope');
+    const mainContent = document.getElementById('main-content');
+
+    function checkPassword() {
+      const val = passInput.value.trim();
+      if (val === 'سلمي' || val === 'سلمى') {
+        errorMsg.textContent = '';
+        startRomanticMusic();
+        passwordScreen.classList.add('hidden');
+        coverScreen.classList.add('show');
+      } else {
+        errorMsg.textContent = 'الباسورد غلط.. جربي تكتبي: سلمي ❤️';
+      }
+    }
+
+    unlockBtn.addEventListener('click', checkPassword);
+    passInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPassword();
+    });
+
+    // Envelope Open
+    envelope.addEventListener('click', () => {
+      startRomanticMusic();
+      envelope.classList.add('opening');
+      setTimeout(() => {
+        coverScreen.classList.add('opened');
+        mainContent.classList.add('show');
+      }, 650);
+    });
+
+    // Photo Upload
+    const photoInput = document.getElementById('photo-input');
+    const userPhoto = document.getElementById('user-photo');
+    const photoPlaceholder = document.getElementById('photo-placeholder');
+
+    if (photoInput) {
+      photoInput.addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          userPhoto.src = e.target.result;
+          userPhoto.classList.add('loaded');
+          if (photoPlaceholder) photoPlaceholder.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Enable editing if not locked
+    if (!IS_LOCKED) {
+      document.querySelectorAll('.love-text, #editable-title').forEach(el => {
+        el.setAttribute('contenteditable', 'true');
+      });
+    }
+
+    // Lock edits & Download final HTML file
+    const lockBtn = document.getElementById('lock-download-btn');
+    if (lockBtn) {
+      lockBtn.addEventListener('click', () => {
+        // Clone document to save clean locked version
+        const clone = document.documentElement.cloneNode(true);
+
+        // Reset overlays so the downloaded file opens from password screen
+        const pScreen = clone.querySelector('#password-screen');
+        if (pScreen) pScreen.classList.remove('hidden');
+        const cScreen = clone.querySelector('#cover-screen');
+        if (cScreen) cScreen.classList.remove('show', 'opened');
+        const env = clone.querySelector('#envelope');
+        if (env) env.classList.remove('opening');
+        const mContent = clone.querySelector('#main-content');
+        if (mContent) mContent.classList.remove('show');
+
+        // Clear password input value in saved file
+        const pInput = clone.querySelector('#pass-input');
+        if (pInput) pInput.setAttribute('value', '');
+
+        // Remove edit controls and disable contenteditable
+        clone.querySelectorAll('.edit-only').forEach(el => el.remove());
+        clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+
+        // Set IS_LOCKED = true inside script
+        clone.querySelectorAll('script').forEach(sc => {
+          if (sc.textContent.includes('const IS_LOCKED = false;')) {
+            sc.textContent = sc.textContent.replace('const IS_LOCKED = false;', 'const IS_LOCKED = true;');
+          }
+        });
+
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'salma-from-tito.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        // Also lock current view
+        document.querySelectorAll('.edit-only').forEach(el => el.remove());
+        document.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        alert('تم قفل التعديلات وتحميل الموقع بنجاح! 🎉');
+      });
+    }
+  </script>
+</body>
+</html>
